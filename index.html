@@ -1,0 +1,2735 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f9fb6">
+  <title>نظام إدارة عيادة أطفال</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0da6c0;
+      --primary-strong: #0a7f93;
+      --primary-soft: #e5f8fc;
+      --bg: #eef4fa;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #60728a;
+      --success: #119d66;
+      --danger: #d63b3b;
+      --border: #d7e3ef;
+      --shadow: 0 14px 34px rgba(19, 46, 81, 0.09);
+      --shadow-soft: 0 8px 22px rgba(23, 45, 78, 0.08);
+      --shadow-strong: 0 20px 36px rgba(15, 37, 64, 0.15);
+      --radius: 18px;
+    }
+
+    [data-theme="dark"] {
+      --primary: #24b3cc;
+      --primary-strong: #0e8ba3;
+      --primary-soft: #153843;
+      --bg: #0f1724;
+      --card: #121d2c;
+      --text: #e4ecf7;
+      --muted: #9db0c8;
+      --success: #4ed7a0;
+      --danger: #ff6b6b;
+      --border: #23344b;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Tajawal", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100%;
+    }
+
+    body {
+      padding-bottom: 120px;
+      background:
+        radial-gradient(1200px 400px at 80% -120px, #d8f0f6 0%, rgba(216, 240, 246, 0) 58%),
+        radial-gradient(900px 360px at 5% -120px, #deebf9 0%, rgba(222, 235, 249, 0) 55%),
+        var(--bg);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(130deg, #0d9fb8, #0b7e95);
+      color: #fff;
+      padding: 18px 18px 16px;
+      box-shadow: 0 12px 28px rgba(8, 72, 95, 0.24);
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 1.22rem;
+      letter-spacing: 0.2px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .subtitle {
+      margin-top: 4px;
+      font-size: 0.83rem;
+      text-align: center;
+      opacity: 0.92;
+    }
+
+    main {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 14px 12px;
+    }
+
+    section.page {
+      display: none;
+      animation: fade 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    section.page.active {
+      display: block;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 2px 2px 12px;
+      padding: 12px;
+      border-radius: 16px;
+      background:
+        radial-gradient(220px 100px at 20% -30%, rgba(74, 196, 216, 0.2) 0%, rgba(74, 196, 216, 0) 65%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(245, 251, 255, 0.92));
+      border: 1px solid rgba(205, 223, 240, 0.95);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-head::after {
+      content: "";
+      position: absolute;
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
+      left: -30px;
+      top: -32px;
+      background: rgba(54, 186, 208, 0.14);
+      filter: blur(1px);
+    }
+
+    .page-head .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.16rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      box-shadow: 0 10px 16px rgba(11, 125, 145, 0.34);
+      flex: 0 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-head h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-head p {
+      margin: 2px 0 0;
+      font-size: 0.79rem;
+      color: var(--muted);
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(210, 225, 240, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      padding: 15px 14px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(2px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(13, 166, 192, 0.28), rgba(13, 166, 192, 0));
+    }
+
+    [data-theme="dark"] .card,
+    [data-theme="dark"] .patient-item,
+    [data-theme="dark"] .visit-card,
+    [data-theme="dark"] .modal-card,
+    [data-theme="dark"] .page-head {
+      border-color: #24354c;
+      box-shadow: var(--shadow);
+      background: linear-gradient(180deg, #132135 0%, #101b2b 100%);
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1.03rem;
+      font-weight: 800;
+      letter-spacing: 0.1px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(160, 183, 209, 0.45);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .stat {
+      background: #fdfefe;
+      border: 1px solid #d8e4ef;
+      border-radius: 14px;
+      padding: 11px 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: -22px;
+      top: -28px;
+      width: 70px;
+      height: 70px;
+      border-radius: 20px;
+      background: rgba(13, 166, 192, 0.08);
+    }
+
+    .stat.primary {
+      background: var(--primary-soft);
+      border-color: #b7e7ef;
+    }
+
+    .stat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .stat-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.96rem;
+      color: #0d7a8d;
+      background: rgba(13, 166, 192, 0.14);
+      box-shadow: inset 0 0 0 1px rgba(13, 166, 192, 0.12);
+    }
+
+    .stat .value {
+      display: block;
+      font-weight: 800;
+      font-size: 1.42rem;
+      color: var(--text);
+      text-align: start;
+    }
+
+    .stat.primary .value {
+      color: #0e7485;
+    }
+
+    .stat .label {
+      margin-top: 4px;
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: start;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 11px;
+      position: relative;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1.6px solid #d5e1ec;
+      border-radius: 13px;
+      padding: 12px 13px;
+      background: #fcfeff;
+      font-family: inherit;
+      font-size: 0.97rem;
+      color: var(--text);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(13, 166, 192, 0.14);
+    }
+
+    select {
+      appearance: none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, #6f8399 50%),
+        linear-gradient(135deg, #6f8399 50%, transparent 50%);
+      background-position:
+        calc(1rem) calc(50% + 1px),
+        calc(0.7rem) calc(50% + 1px);
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+      padding-inline-end: 2rem;
+    }
+
+    textarea {
+      min-height: 74px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: grid;
+      gap: 8px;
+      grid-template-columns: 1fr;
+      margin-top: 6px;
+    }
+
+    button {
+      border: none;
+      border-radius: 13px;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      color: #fff;
+      box-shadow: 0 10px 16px rgba(11, 126, 147, 0.24);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+      background: var(--primary-strong);
+    }
+
+    .btn-secondary:hover,
+    .btn-primary:hover,
+    .btn-danger:hover {
+      filter: brightness(1.02);
+    }
+
+    .btn-secondary {
+      background: #e9f0f7;
+      color: #2d3f57;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #e24c4c, #c73535);
+      color: #fff;
+      box-shadow: 0 10px 16px rgba(186, 41, 41, 0.2);
+    }
+
+    .patient-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #d6e2ee;
+      border-radius: 14px;
+      padding: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #f9fcff 100%);
+      margin-bottom: 9px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 6px 14px rgba(16, 38, 68, 0.06);
+      position: relative;
+      overflow: hidden;
+      animation: riseIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--d, 0ms);
+    }
+
+    .patient-item:active {
+      transform: scale(0.994);
+    }
+
+    .patient-item::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0;
+      height: 100%;
+      width: 4px;
+      background: linear-gradient(180deg, var(--primary), rgba(13, 166, 192, 0.2));
+      opacity: 0.7;
+    }
+
+    .patient-item h4 {
+      margin: 0 0 5px;
+      font-size: 0.97rem;
+    }
+
+    .patient-meta {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .pill {
+      background: #e8f6fb;
+      color: #146778;
+      border-radius: 99px;
+      padding: 3px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-inline-start: 7px;
+    }
+
+    .visit-card {
+      border: 1px solid #d6e2ed;
+      border-radius: 14px;
+      padding: 11px;
+      margin-bottom: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      box-shadow: 0 6px 14px rgba(22, 44, 73, 0.05);
+      position: relative;
+      overflow: hidden;
+      animation: riseIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--d, 0ms);
+    }
+
+    .visit-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      inset-inline-start: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.42), rgba(37, 99, 235, 0));
+    }
+
+    .visit-actions {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .template-select {
+      margin-bottom: 7px;
+      border-style: dashed;
+      border-width: 1.4px;
+    }
+
+    .visit-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      border-bottom: 1px dashed #d6e2ee;
+      padding-bottom: 6px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .amount {
+      color: var(--success);
+      background: #eafbf3;
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-weight: 800;
+    }
+
+    .fab {
+      position: fixed;
+      left: 18px;
+      bottom: 104px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      color: #fff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 16px 24px rgba(12, 125, 146, 0.34);
+      z-index: 34;
+      border: 2px solid rgba(255, 255, 255, 0.84);
+    }
+
+    .fab.show {
+      display: flex;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: calc(8px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(420px, calc(100% - 20px));
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(205, 220, 236, 0.95);
+      box-shadow: 0 18px 32px rgba(27, 51, 82, 0.2);
+      backdrop-filter: blur(16px);
+      border-radius: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      z-index: 40;
+      padding: 5px 6px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: #7e92aa;
+      border-radius: 12px;
+      padding: 4px 3px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.66rem;
+      font-weight: 700;
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .nav-btn i {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      background: rgba(120, 143, 168, 0.12);
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn.active {
+      color: #0b8095;
+      background: linear-gradient(135deg, rgba(214, 244, 250, 0.95), rgba(228, 247, 251, 0.88));
+      box-shadow: inset 0 0 0 1px rgba(167, 218, 228, 0.9);
+    }
+
+    .nav-btn.active i {
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      color: #fff;
+      box-shadow: 0 8px 14px rgba(11, 125, 145, 0.32);
+    }
+
+    .search-row {
+      margin-bottom: 9px;
+    }
+
+    .filter-toolbar {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .filter-chips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .filter-chip {
+      background: #edf3fa;
+      color: #41546c;
+      border: 1px solid #d8e4ef;
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      transition: all 0.18s ease;
+    }
+
+    .filter-chip.active {
+      background: var(--primary-soft);
+      border-color: #a8dce7;
+      color: #0d7587;
+      box-shadow: 0 8px 14px rgba(13, 166, 192, 0.16);
+    }
+
+    .date-range {
+      display: grid;
+      gap: 7px;
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+    }
+
+    .date-range.is-hidden {
+      display: none;
+    }
+
+    .date-range .form-group {
+      margin-bottom: 0;
+    }
+
+    .date-range label {
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .date-range input {
+      padding: 9px 10px;
+      font-size: 0.9rem;
+    }
+
+    .date-range .btn-secondary {
+      grid-column: 1 / -1;
+      padding: 9px 11px;
+      white-space: nowrap;
+      width: 100%;
+      min-height: 42px;
+    }
+
+    .filter-summary {
+      margin: 2px 0 8px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .reminder-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .reminder-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.65);
+      font-size: 0.86rem;
+      animation: riseIn 0.32s ease both;
+    }
+
+    [data-theme="dark"] .reminder-item {
+      background: rgba(19, 29, 44, 0.9);
+    }
+
+    .wa-list .reminder-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wa-list .left {
+      min-width: 0;
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+      box-shadow: 0 8px 14px rgba(22, 163, 74, 0.22);
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .wa-actions {
+      display: grid;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .growth-grid {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .growth-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    [data-theme="dark"] .growth-card {
+      background: rgba(17, 27, 42, 0.95);
+    }
+
+    .growth-card canvas {
+      width: 100%;
+      height: 120px;
+      display: block;
+    }
+
+    .skeleton-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .skeleton-item {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px;
+      background: linear-gradient(90deg, rgba(227, 236, 246, 0.65), rgba(241, 247, 252, 0.95), rgba(227, 236, 246, 0.65));
+      background-size: 220% 100%;
+      animation: shimmer 1.2s linear infinite;
+    }
+
+    .skeleton-line {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(173, 189, 209, 0.45);
+      margin-bottom: 7px;
+    }
+
+    .skeleton-line:last-child {
+      margin-bottom: 0;
+      width: 58%;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -20% 0; }
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.995);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 18px 15px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .suggestions {
+      position: absolute;
+      width: 100%;
+      top: calc(100% + 2px);
+      right: 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      z-index: 40;
+      max-height: 180px;
+      overflow-y: auto;
+      display: none;
+    }
+
+    .suggestion-item {
+      padding: 9px 11px;
+      border-bottom: 1px solid #eef3f9;
+      font-size: 0.88rem;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .suggestion-item:last-child {
+      border-bottom: none;
+    }
+
+    .suggestion-item:active {
+      background: #edf7fb;
+    }
+
+    .toast-wrap {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .toast {
+      min-width: 180px;
+      max-width: 86vw;
+      background: rgba(15, 26, 42, 0.92);
+      color: #fff;
+      border-radius: 99px;
+      padding: 11px 17px;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: all 0.22s ease;
+      text-align: center;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 18, 32, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    #lockScreen {
+      z-index: 80;
+      background: rgba(6, 10, 16, 0.72);
+      backdrop-filter: blur(10px);
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(420px, 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #f9fcff 100%);
+      border-radius: 18px;
+      padding: 15px;
+      border: 1px solid #d7e3ef;
+      box-shadow: var(--shadow-strong);
+    }
+
+    .modal-title {
+      margin: 0 0 6px;
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    .modal-text {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .inline-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .inline-actions button {
+      flex: 1;
+    }
+
+    #installPwaBtn[disabled] {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    @media (min-width: 720px) {
+      .stats {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .date-range {
+        grid-template-columns: 1fr 1fr auto;
+      }
+
+      .date-range .btn-secondary {
+        grid-column: auto;
+        width: auto;
+      }
+
+      .filter-toolbar {
+        grid-template-columns: 1fr 1fr;
+        align-items: end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="title">نظام إدارة عيادة أطفال</h1>
+    <div class="subtitle">المسؤول: د. محمد باسم حمامي</div>
+  </header>
+
+  <main>
+    <section id="page-home" class="page active">
+      <div class="page-head">
+        <span class="icon"><i class="ri-dashboard-3-line"></i></span>
+        <div>
+          <h3>الرئيسية</h3>
+          <p>نظرة سريعة على الأداء المالي وحالة العيادة</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="section-title">لوحة التحكم المالية</h2>
+        <div class="stats">
+          <div class="stat primary">
+            <div class="stat-head">
+              <span class="stat-icon"><i class="ri-funds-line"></i></span>
+            </div>
+            <span class="value" id="statTodayRevenue">0</span>
+            <span class="label">إيرادات اليوم</span>
+          </div>
+          <div class="stat primary">
+            <div class="stat-head">
+              <span class="stat-icon"><i class="ri-calendar-check-line"></i></span>
+            </div>
+            <span class="value" id="statMonthRevenue">0</span>
+            <span class="label">إيرادات الشهر الحالي</span>
+          </div>
+          <div class="stat">
+            <div class="stat-head">
+              <span class="stat-icon"><i class="ri-user-heart-line"></i></span>
+            </div>
+            <span class="value" id="statPatients">0</span>
+            <span class="label">إجمالي المرضى</span>
+          </div>
+          <div class="stat">
+            <div class="stat-head">
+              <span class="stat-icon"><i class="ri-file-chart-line"></i></span>
+            </div>
+            <span class="value" id="statVisits">0</span>
+            <span class="label">إجمالي الزيارات</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">بحث سريع عن مريض</h2>
+        <div class="form-group">
+          <input id="quickSearchInput" type="text" placeholder="اكتب اسم الطفل ثم اضغط دخول">
+        </div>
+        <div class="muted">يتم تحويلك تلقائيا إلى صفحة المرضى مع تطبيق الفلتر.</div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">تنبيهات اللقاحات والمتابعات</h2>
+        <div id="homeRemindersList" class="muted">لا توجد تنبيهات حالية.</div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">تذكير واتساب لمواعيد الغد (يدوي)</h2>
+        <div class="form-group">
+          <label for="waTemplateInput">قالب الرسالة</label>
+          <textarea id="waTemplateInput" rows="3" placeholder="استخدم {name} و {date} داخل الرسالة">مرحباً، تذكير بموعد متابعة الطفل {name} بتاريخ {date} في العيادة. نتمنى لكم السلامة.</textarea>
+        </div>
+        <div class="wa-actions">
+          <button id="sendAllTomorrowWaBtn" class="btn-wa" type="button"><i class="ri-whatsapp-line"></i> إرسال تذكير الغد للجميع</button>
+        </div>
+        <div id="tomorrowWaList" class="muted" style="margin-top:8px;">لا توجد مواعيد متابعة للغد.</div>
+      </div>
+    </section>
+
+    <section id="page-patients" class="page">
+      <div class="page-head">
+        <span class="icon"><i class="ri-team-line"></i></span>
+        <div>
+          <h3>إدارة المرضى</h3>
+          <p>ابحث بسرعة وفلتر السجلات حسب الزيارات والتاريخ</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="section-title">قائمة المرضى</h2>
+        <div class="filter-toolbar">
+          <div class="filter-chips">
+            <button id="filterTodayPatientsBtn" class="filter-chip" type="button">مرضى زيارة اليوم</button>
+            <button id="filterAllPatientsBtn" class="filter-chip active" type="button">كل المرضى</button>
+          </div>
+          <div id="patientsDateRange" class="date-range">
+            <div class="form-group">
+              <label for="patientsDateFrom">من تاريخ</label>
+              <input id="patientsDateFrom" type="date">
+            </div>
+            <div class="form-group">
+              <label for="patientsDateTo">إلى تاريخ</label>
+              <input id="patientsDateTo" type="date">
+            </div>
+            <button id="resetPatientsFiltersBtn" class="btn-secondary" type="button">
+              <i class="ri-filter-off-line"></i> تصفير
+            </button>
+          </div>
+        </div>
+        <div class="form-group search-row">
+          <input id="patientsSearchInput" type="text" placeholder="بحث فوري بالاسم أو الهاتف">
+        </div>
+        <div id="patientsFilterSummary" class="filter-summary"></div>
+        <div id="patientsList"></div>
+      </div>
+    </section>
+
+    <section id="page-patient-form" class="page">
+      <div class="page-head">
+        <span class="icon"><i class="ri-user-add-line"></i></span>
+        <div>
+          <h3>ملف المريض</h3>
+          <p>إدخال بيانات دقيقة وسهلة للمراجعة لاحقا</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="section-title" id="patientFormTitle">إضافة مريض</h2>
+        <form id="patientForm">
+          <input id="patientIdField" type="hidden">
+          <div class="form-group">
+            <label for="patientName">اسم الطفل</label>
+            <input id="patientName" type="text" required>
+          </div>
+          <div class="form-group">
+            <label for="patientDob">تاريخ الميلاد</label>
+            <input id="patientDob" type="date" required>
+          </div>
+          <div class="form-group">
+            <label for="patientGender">الجنس</label>
+            <select id="patientGender">
+              <option value="male">ذكر</option>
+              <option value="female">أنثى</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="patientParentName">اسم ولي الأمر</label>
+            <input id="patientParentName" type="text" required>
+          </div>
+          <div class="form-group">
+            <label for="patientPhone">رقم الهاتف</label>
+            <input id="patientPhone" type="tel" required>
+          </div>
+          <div class="actions">
+            <button class="btn-primary" type="submit"><i class="ri-save-3-line"></i> حفظ الملف</button>
+            <button class="btn-secondary" type="button" id="cancelPatientFormBtn"><i class="ri-arrow-go-back-line"></i> إلغاء</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="page-patient-details" class="page">
+      <div class="page-head">
+        <span class="icon"><i class="ri-file-list-3-line"></i></span>
+        <div>
+          <h3>تفاصيل المريض</h3>
+          <p>الملف الطبي الكامل وسجل الزيارات</p>
+        </div>
+      </div>
+      <div class="card" id="patientDetailsCard"></div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <h2 class="section-title" style="margin:0;">سجل الزيارات</h2>
+          <button class="btn-primary" id="addVisitBtn" type="button"><i class="ri-add-line"></i> إضافة زيارة</button>
+        </div>
+        <div id="visitsList"></div>
+      </div>
+    </section>
+
+    <section id="page-visit-form" class="page">
+      <div class="page-head">
+        <span class="icon"><i class="ri-stethoscope-line"></i></span>
+        <div>
+          <h3>زيارة جديدة</h3>
+          <p>سجل الشكوى والتشخيص والوصفة والدفع في خطوة واحدة</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="section-title">إضافة زيارة جديدة</h2>
+        <form id="visitForm">
+          <input id="visitPatientIdField" type="hidden">
+          <div class="form-group">
+            <label for="visitDate">التاريخ</label>
+            <input id="visitDate" type="date" required>
+          </div>
+          <div class="form-group">
+            <label for="visitSymptoms">الشكاية / الأعراض</label>
+            <textarea id="visitSymptoms" required placeholder="مثال: حرارة، سعال"></textarea>
+            <div id="symptomsSuggestions" class="suggestions"></div>
+          </div>
+          <div class="form-group">
+            <label for="visitDiagnosis">التشخيص</label>
+            <select id="diagnosisTemplateSelect" class="template-select">
+              <option value="">اختر قالب تشخيص شائع (اختياري)</option>
+              <option value="التهاب فيروسي علوي بسيط">التهاب فيروسي علوي بسيط</option>
+              <option value="نزلة معوية حادة مع جفاف خفيف">نزلة معوية حادة مع جفاف خفيف</option>
+              <option value="التهاب أذن وسطى حاد">التهاب أذن وسطى حاد</option>
+              <option value="التهاب لوزات حاد">التهاب لوزات حاد</option>
+              <option value="تحسس قصبي / صفير تنفسي">تحسس قصبي / صفير تنفسي</option>
+            </select>
+            <textarea id="visitDiagnosis" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="visitMeds">الأدوية</label>
+            <select id="medsTemplateSelect" class="template-select">
+              <option value="">اختر قالب وصفة شائع (اختياري)</option>
+              <option value="باراسيتامول شراب كل 6-8 ساعات حسب الوزن">باراسيتامول شراب كل 6-8 ساعات حسب الوزن</option>
+              <option value="محلول إماهة فموية + زنك لمدة 10 أيام">محلول إماهة فموية + زنك لمدة 10 أيام</option>
+              <option value="غسول أنف ملحي + بخاخ موضعي عند الحاجة">غسول أنف ملحي + بخاخ موضعي عند الحاجة</option>
+              <option value="مضاد حيوي مناسب حسب التقييم السريري">مضاد حيوي مناسب حسب التقييم السريري</option>
+            </select>
+            <textarea id="visitMeds" required placeholder="مثال: باراسيتامول شراب"></textarea>
+            <div id="medsSuggestions" class="suggestions"></div>
+          </div>
+          <div class="form-group">
+            <label for="visitVaccine">اللقاحات</label>
+            <input id="visitVaccine" type="text" required>
+          </div>
+          <div class="form-group">
+            <label for="visitAmount">المبلغ المدفوع (ل.س)</label>
+            <input id="visitAmount" type="number" min="0" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label for="visitWeight">الوزن (كغ) - اختياري</label>
+            <input id="visitWeight" type="number" min="0" step="0.1" placeholder="مثال: 12.5">
+          </div>
+          <div class="form-group">
+            <label for="visitHeight">الطول (سم) - اختياري</label>
+            <input id="visitHeight" type="number" min="0" step="0.1" placeholder="مثال: 92">
+          </div>
+          <div class="form-group">
+            <label for="visitHeadCirc">محيط الرأس (سم) - اختياري</label>
+            <input id="visitHeadCirc" type="number" min="0" step="0.1" placeholder="مثال: 49">
+          </div>
+          <div class="form-group">
+            <label for="visitFollowUpDate">موعد المتابعة القادم - اختياري</label>
+            <input id="visitFollowUpDate" type="date">
+          </div>
+          <div class="actions">
+            <button class="btn-primary" type="submit"><i class="ri-check-double-line"></i> حفظ الزيارة</button>
+            <button class="btn-secondary" type="button" id="cancelVisitFormBtn"><i class="ri-arrow-go-back-line"></i> إلغاء</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="page-settings" class="page">
+      <div class="page-head">
+        <span class="icon"><i class="ri-settings-4-line"></i></span>
+        <div>
+          <h3>الإعدادات</h3>
+          <p>نسخ احتياطي واسترجاع وحماية بيانات العيادة</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="section-title">النسخ الاحتياطي والاسترجاع</h2>
+        <p class="muted">يتم حفظ كل البيانات محليا على جهازك عبر localStorage.</p>
+        <div class="actions">
+          <button class="btn-primary" id="exportBtn"><i class="ri-download-cloud-2-line"></i> تصدير نسخة JSON</button>
+          <label for="importInput" class="btn-secondary" style="text-align:center;cursor:pointer;">
+            <i class="ri-upload-cloud-2-line"></i> استرجاع نسخة JSON
+          </label>
+          <input id="importInput" type="file" accept=".json,application/json" style="display:none;">
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="section-title">المظهر والتطبيق</h2>
+        <div class="actions">
+          <button class="btn-secondary" id="toggleThemeBtn"><i class="ri-contrast-2-line"></i> تبديل الوضع الليلي</button>
+          <button class="btn-secondary" id="installPwaBtn"><i class="ri-smartphone-line"></i> تثبيت التطبيق على الشاشة الرئيسية</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="section-title">الأمان والتدقيق</h2>
+        <div class="form-group">
+          <label for="actorNameInput">اسم المسؤول الظاهر في السجل</label>
+          <input id="actorNameInput" type="text" placeholder="د. محمد باسم حمامي">
+        </div>
+        <div class="actions">
+          <button class="btn-primary" id="saveActorNameBtn"><i class="ri-user-settings-line"></i> حفظ الاسم</button>
+          <button class="btn-secondary" id="setPinBtn"><i class="ri-lock-password-line"></i> تعيين / تغيير PIN</button>
+          <button class="btn-secondary" id="removePinBtn"><i class="ri-lock-unlock-line"></i> إزالة PIN</button>
+          <button class="btn-secondary" id="lockNowBtn"><i class="ri-lock-2-line"></i> قفل التطبيق الآن</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="section-title">آخر عمليات التدقيق</h2>
+        <div id="auditLogList" class="muted">لا توجد عمليات بعد.</div>
+      </div>
+      <div class="card" style="border-color:#f3c2c2;background:#fff5f5;">
+        <h2 class="section-title" style="color:#ad2b2b;">منطقة الخطر</h2>
+        <p class="muted">سيؤدي الحذف إلى إزالة جميع المرضى والزيارات نهائيا من الجهاز.</p>
+        <button class="btn-danger" id="clearAllBtn"><i class="ri-delete-bin-6-line"></i> حذف جميع البيانات</button>
+      </div>
+    </section>
+  </main>
+
+  <button id="fabAddPatient" class="fab" type="button" title="إضافة مريض">
+    <i class="ri-user-add-line"></i>
+  </button>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-target="page-home" type="button">
+      <i class="ri-home-5-line"></i>
+      <span>الرئيسية</span>
+    </button>
+    <button class="nav-btn" data-target="page-patients" type="button">
+      <i class="ri-team-line"></i>
+      <span>المرضى</span>
+    </button>
+    <button class="nav-btn" data-target="page-settings" type="button">
+      <i class="ri-settings-3-line"></i>
+      <span>الإعدادات</span>
+    </button>
+  </nav>
+
+  <div class="toast-wrap">
+    <div id="toast" class="toast">تمت العملية بنجاح</div>
+  </div>
+
+  <div id="confirmModal" class="modal">
+    <div class="modal-card">
+      <h3 id="confirmTitle" class="modal-title">تأكيد العملية</h3>
+      <p id="confirmText" class="modal-text">هل تريد المتابعة؟</p>
+      <div id="confirmInputWrap" class="form-group" style="display:none;">
+        <label id="confirmInputLabel" for="confirmInputField">أدخل كلمة التأكيد</label>
+        <input id="confirmInputField" type="text" autocomplete="off">
+      </div>
+      <div class="inline-actions">
+        <button id="confirmOkBtn" class="btn-danger" type="button">تأكيد</button>
+        <button id="confirmCancelBtn" class="btn-secondary" type="button">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lockScreen" class="modal" style="display:none;">
+    <div class="modal-card">
+      <h3 class="modal-title">التطبيق مقفل</h3>
+      <p class="modal-text">أدخل رمز PIN للمتابعة.</p>
+      <div class="form-group">
+        <label for="unlockPinInput">رمز PIN</label>
+        <input id="unlockPinInput" type="password" inputmode="numeric" autocomplete="off">
+      </div>
+      <div class="inline-actions">
+        <button id="unlockPinBtn" class="btn-primary" type="button">فتح</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const DB_KEY = "pediatric_clinic_db";
+      const META_KEY = "pediatric_clinic_meta";
+      const EMPTY_DB = { patients: [], visits: [] };
+      const EMPTY_META = {
+        theme: "light",
+        actorName: "د. محمد باسم حمامي",
+        pinHash: "",
+        auditLogs: []
+      };
+
+      const VACCINE_SCHEDULE = [
+        { ageMonths: 2, label: "لقاح الشهر الثاني" },
+        { ageMonths: 4, label: "لقاح الشهر الرابع" },
+        { ageMonths: 6, label: "لقاح الشهر السادس" },
+        { ageMonths: 9, label: "لقاح الشهر التاسع" },
+        { ageMonths: 12, label: "لقاح عمر السنة" },
+        { ageMonths: 18, label: "لقاح عمر سنة ونصف" }
+      ];
+
+      let db = loadDB();
+      let meta = loadMeta();
+      let activePage = "page-home";
+      let selectedPatientId = null;
+      let patientsViewMode = "all";
+      let toastTimer = null;
+      let confirmResolver = null;
+      let deferredInstallPrompt = null;
+
+      const pageEls = document.querySelectorAll(".page");
+      const navBtns = document.querySelectorAll(".nav-btn");
+      const fabAddPatient = document.getElementById("fabAddPatient");
+
+      const patientForm = document.getElementById("patientForm");
+      const patientFormTitle = document.getElementById("patientFormTitle");
+      const patientIdField = document.getElementById("patientIdField");
+      const patientName = document.getElementById("patientName");
+      const patientDob = document.getElementById("patientDob");
+      const patientGender = document.getElementById("patientGender");
+      const patientParentName = document.getElementById("patientParentName");
+      const patientPhone = document.getElementById("patientPhone");
+      const cancelPatientFormBtn = document.getElementById("cancelPatientFormBtn");
+
+      const patientsSearchInput = document.getElementById("patientsSearchInput");
+      const patientsDateFrom = document.getElementById("patientsDateFrom");
+      const patientsDateTo = document.getElementById("patientsDateTo");
+      const patientsDateRange = document.getElementById("patientsDateRange");
+      const filterAllPatientsBtn = document.getElementById("filterAllPatientsBtn");
+      const filterTodayPatientsBtn = document.getElementById("filterTodayPatientsBtn");
+      const resetPatientsFiltersBtn = document.getElementById("resetPatientsFiltersBtn");
+      const patientsFilterSummary = document.getElementById("patientsFilterSummary");
+      const patientsList = document.getElementById("patientsList");
+      const quickSearchInput = document.getElementById("quickSearchInput");
+      const homeRemindersList = document.getElementById("homeRemindersList");
+      const tomorrowWaList = document.getElementById("tomorrowWaList");
+      const waTemplateInput = document.getElementById("waTemplateInput");
+      const sendAllTomorrowWaBtn = document.getElementById("sendAllTomorrowWaBtn");
+
+      const patientDetailsCard = document.getElementById("patientDetailsCard");
+      const visitsList = document.getElementById("visitsList");
+      const addVisitBtn = document.getElementById("addVisitBtn");
+
+      const visitForm = document.getElementById("visitForm");
+      const visitPatientIdField = document.getElementById("visitPatientIdField");
+      const visitDate = document.getElementById("visitDate");
+      const visitSymptoms = document.getElementById("visitSymptoms");
+      const visitDiagnosis = document.getElementById("visitDiagnosis");
+      const visitMeds = document.getElementById("visitMeds");
+      const diagnosisTemplateSelect = document.getElementById("diagnosisTemplateSelect");
+      const medsTemplateSelect = document.getElementById("medsTemplateSelect");
+      const visitVaccine = document.getElementById("visitVaccine");
+      const visitAmount = document.getElementById("visitAmount");
+      const visitWeight = document.getElementById("visitWeight");
+      const visitHeight = document.getElementById("visitHeight");
+      const visitHeadCirc = document.getElementById("visitHeadCirc");
+      const visitFollowUpDate = document.getElementById("visitFollowUpDate");
+      const cancelVisitFormBtn = document.getElementById("cancelVisitFormBtn");
+
+      const symptomsSuggestions = document.getElementById("symptomsSuggestions");
+      const medsSuggestions = document.getElementById("medsSuggestions");
+
+      const statTodayRevenue = document.getElementById("statTodayRevenue");
+      const statMonthRevenue = document.getElementById("statMonthRevenue");
+      const statPatients = document.getElementById("statPatients");
+      const statVisits = document.getElementById("statVisits");
+
+      const exportBtn = document.getElementById("exportBtn");
+      const importInput = document.getElementById("importInput");
+      const clearAllBtn = document.getElementById("clearAllBtn");
+
+      const toggleThemeBtn = document.getElementById("toggleThemeBtn");
+      const installPwaBtn = document.getElementById("installPwaBtn");
+      const actorNameInput = document.getElementById("actorNameInput");
+      const saveActorNameBtn = document.getElementById("saveActorNameBtn");
+      const setPinBtn = document.getElementById("setPinBtn");
+      const removePinBtn = document.getElementById("removePinBtn");
+      const lockNowBtn = document.getElementById("lockNowBtn");
+      const auditLogList = document.getElementById("auditLogList");
+
+      const toast = document.getElementById("toast");
+      const confirmModal = document.getElementById("confirmModal");
+      const confirmTitle = document.getElementById("confirmTitle");
+      const confirmText = document.getElementById("confirmText");
+      const confirmInputWrap = document.getElementById("confirmInputWrap");
+      const confirmInputLabel = document.getElementById("confirmInputLabel");
+      const confirmInputField = document.getElementById("confirmInputField");
+      const confirmOkBtn = document.getElementById("confirmOkBtn");
+      const confirmCancelBtn = document.getElementById("confirmCancelBtn");
+
+      const lockScreen = document.getElementById("lockScreen");
+      const unlockPinInput = document.getElementById("unlockPinInput");
+      const unlockPinBtn = document.getElementById("unlockPinBtn");
+
+      init();
+
+      async function init() {
+        applyTheme();
+        setDateDefaults();
+        updatePatientsDateRangeVisibility();
+        wireEvents();
+        actorNameInput.value = meta.actorName || EMPTY_META.actorName;
+        renderAuditLogs();
+        updateDashboard();
+        renderPatients();
+        navigate("page-home");
+        setupPWA();
+        if (meta.pinHash) {
+          await lockApplication();
+        }
+      }
+
+      function wireEvents() {
+        navBtns.forEach((btn) => {
+          btn.addEventListener("click", () => navigate(btn.dataset.target));
+        });
+
+        fabAddPatient.addEventListener("click", () => openPatientForm());
+        patientForm.addEventListener("submit", onPatientSubmit);
+        cancelPatientFormBtn.addEventListener("click", () => navigate("page-patients"));
+
+        patientsSearchInput.addEventListener("input", renderPatients);
+        patientsDateFrom.addEventListener("change", onPatientsDateFilterChange);
+        patientsDateTo.addEventListener("change", onPatientsDateFilterChange);
+        filterAllPatientsBtn.addEventListener("click", () => setPatientsViewMode("all"));
+        filterTodayPatientsBtn.addEventListener("click", () => setPatientsViewMode("today"));
+        resetPatientsFiltersBtn.addEventListener("click", resetPatientsFilters);
+        quickSearchInput.addEventListener("keydown", onQuickSearchEnter);
+        sendAllTomorrowWaBtn.addEventListener("click", sendAllTomorrowWhatsAppReminders);
+
+        addVisitBtn.addEventListener("click", openVisitForm);
+        visitForm.addEventListener("submit", onVisitSubmit);
+        cancelVisitFormBtn.addEventListener("click", () => navigate("page-patient-details"));
+        diagnosisTemplateSelect.addEventListener("change", () => applyTemplateToTextarea(diagnosisTemplateSelect, visitDiagnosis));
+        medsTemplateSelect.addEventListener("change", () => applyTemplateToTextarea(medsTemplateSelect, visitMeds));
+
+        exportBtn.addEventListener("click", exportData);
+        importInput.addEventListener("change", importData);
+        clearAllBtn.addEventListener("click", onClearAllData);
+
+        toggleThemeBtn.addEventListener("click", toggleTheme);
+        installPwaBtn.addEventListener("click", installPWAApp);
+        saveActorNameBtn.addEventListener("click", saveActorName);
+        setPinBtn.addEventListener("click", onSetPin);
+        removePinBtn.addEventListener("click", onRemovePin);
+        lockNowBtn.addEventListener("click", lockApplication);
+
+        visitSymptoms.addEventListener("input", () => showSmartSuggestions("symptoms", visitSymptoms, symptomsSuggestions));
+        visitMeds.addEventListener("input", () => showSmartSuggestions("meds", visitMeds, medsSuggestions));
+        visitSymptoms.addEventListener("blur", () => hideSuggestionsLater(symptomsSuggestions));
+        visitMeds.addEventListener("blur", () => hideSuggestionsLater(medsSuggestions));
+
+        confirmOkBtn.addEventListener("click", onConfirmSubmit);
+        confirmCancelBtn.addEventListener("click", () => resolveConfirm({ accepted: false, value: "" }));
+
+        unlockPinBtn.addEventListener("click", unlockApplication);
+        unlockPinInput.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") unlockApplication();
+        });
+
+        window.addEventListener("beforeinstallprompt", (event) => {
+          event.preventDefault();
+          deferredInstallPrompt = event;
+          installPwaBtn.disabled = false;
+        });
+      }
+
+      function navigate(pageId) {
+        activePage = pageId;
+        pageEls.forEach((page) => page.classList.toggle("active", page.id === pageId));
+        navBtns.forEach((btn) => btn.classList.toggle("active", btn.dataset.target === pageId));
+        fabAddPatient.classList.toggle("show", pageId === "page-patients");
+        hideSuggestions(symptomsSuggestions);
+        hideSuggestions(medsSuggestions);
+
+        if (pageId === "page-home") updateDashboard();
+        if (pageId === "page-patients") renderPatients();
+        if (pageId === "page-settings") renderAuditLogs();
+      }
+
+      function onQuickSearchEnter(event) {
+        if (event.key !== "Enter") return;
+        event.preventDefault();
+        const text = quickSearchInput.value.trim();
+        if (!text) return;
+        patientsSearchInput.value = text;
+        navigate("page-patients");
+      }
+
+      function setPatientsViewMode(mode) {
+        patientsViewMode = mode === "today" ? "today" : "all";
+        filterAllPatientsBtn.classList.toggle("active", patientsViewMode === "all");
+        filterTodayPatientsBtn.classList.toggle("active", patientsViewMode === "today");
+        updatePatientsDateRangeVisibility();
+        renderPatients();
+      }
+
+      function updatePatientsDateRangeVisibility() {
+        const isAllMode = patientsViewMode === "all";
+        patientsDateRange.classList.toggle("is-hidden", !isAllMode);
+      }
+
+      function onPatientsDateFilterChange() {
+        const from = patientsDateFrom.value;
+        const to = patientsDateTo.value;
+        if (from && to && from > to) {
+          patientsDateFrom.value = to;
+          patientsDateTo.value = from;
+        }
+        renderPatients();
+      }
+
+      function resetPatientsFilters() {
+        patientsSearchInput.value = "";
+        patientsDateFrom.value = "";
+        patientsDateTo.value = "";
+        setPatientsViewMode("all");
+        showToast("تم تصفير فلاتر المرضى");
+      }
+
+      function loadDB() {
+        try {
+          const raw = localStorage.getItem(DB_KEY);
+          if (!raw) return cloneObj(EMPTY_DB);
+          const parsed = JSON.parse(raw);
+          if (!isValidDB(parsed)) return cloneObj(EMPTY_DB);
+          return {
+            patients: Array.isArray(parsed.patients) ? parsed.patients : [],
+            visits: Array.isArray(parsed.visits) ? parsed.visits : []
+          };
+        } catch (_) {
+          return cloneObj(EMPTY_DB);
+        }
+      }
+
+      function loadMeta() {
+        try {
+          const raw = localStorage.getItem(META_KEY);
+          if (!raw) return cloneObj(EMPTY_META);
+          const parsed = JSON.parse(raw);
+          return {
+            theme: parsed.theme === "dark" ? "dark" : "light",
+            actorName: parsed.actorName || EMPTY_META.actorName,
+            pinHash: parsed.pinHash || "",
+            auditLogs: Array.isArray(parsed.auditLogs) ? parsed.auditLogs.slice(0, 150) : []
+          };
+        } catch (_) {
+          return cloneObj(EMPTY_META);
+        }
+      }
+
+      function saveDB() {
+        localStorage.setItem(DB_KEY, JSON.stringify({ patients: db.patients, visits: db.visits }));
+      }
+
+      function saveMeta() {
+        localStorage.setItem(META_KEY, JSON.stringify(meta));
+      }
+
+      function isValidDB(data) {
+        return data && Array.isArray(data.patients) && Array.isArray(data.visits);
+      }
+
+      function openPatientForm(patient) {
+        if (patient) {
+          patientFormTitle.textContent = "تعديل ملف مريض";
+          patientIdField.value = patient.id;
+          patientName.value = patient.name || "";
+          patientDob.value = patient.dob || "";
+          patientGender.value = patient.gender || "male";
+          patientParentName.value = patient.parentName || "";
+          patientPhone.value = patient.phone || "";
+        } else {
+          patientFormTitle.textContent = "إضافة مريض";
+          patientForm.reset();
+          patientIdField.value = "";
+          patientDob.value = getTodayISO();
+          patientGender.value = "male";
+        }
+        navigate("page-patient-form");
+      }
+
+      function onPatientSubmit(event) {
+        event.preventDefault();
+        const payload = {
+          name: patientName.value.trim(),
+          dob: patientDob.value,
+          gender: patientGender.value,
+          parentName: patientParentName.value.trim(),
+          phone: patientPhone.value.trim()
+        };
+
+        if (!payload.name || !payload.dob || !payload.parentName || !payload.phone) {
+          showToast("يرجى تعبئة جميع الحقول المطلوبة");
+          return;
+        }
+
+        if (patientIdField.value) {
+          const idx = db.patients.findIndex((p) => p.id === patientIdField.value);
+          if (idx !== -1) {
+            db.patients[idx] = { ...db.patients[idx], ...payload, updatedAt: new Date().toISOString() };
+            addAudit("تعديل ملف مريض", `تم تعديل ملف ${payload.name}`);
+            showToast("تم تعديل ملف المريض");
+          }
+        } else {
+          db.patients.unshift({
+            id: createId("p"),
+            ...payload,
+            createdAt: new Date().toISOString()
+          });
+          addAudit("إضافة مريض", `تمت إضافة ${payload.name}`);
+          showToast("تمت إضافة المريض بنجاح");
+        }
+
+        saveDB();
+        updateDashboard();
+        renderPatients();
+        navigate("page-patients");
+      }
+
+      function renderPatients() {
+        patientsList.innerHTML = buildSkeletonList(4);
+        const term = patientsSearchInput.value.trim().toLowerCase();
+        const fromDate = patientsDateFrom.value || "";
+        const toDate = patientsDateTo.value || "";
+        const today = getTodayISO();
+
+        const rows = db.patients
+          .filter((p) => {
+            const name = (p.name || "").toLowerCase();
+            const phone = (p.phone || "").toLowerCase();
+            const searchMatch = name.includes(term) || phone.includes(term);
+            if (!searchMatch) return false;
+            if (patientsViewMode === "today" && !hasVisitOnDate(p.id, today)) return false;
+            if (patientsViewMode === "all" && (fromDate || toDate)) return hasVisitInDateRange(p.id, fromDate, toDate);
+            return true;
+          })
+          .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+
+        updatePatientsFilterSummary(rows.length);
+        setTimeout(() => {
+          if (!rows.length) {
+            patientsList.innerHTML = '<div class="empty">لا يوجد مرضى مطابقون للفلاتر الحالية</div>';
+            return;
+          }
+
+          patientsList.innerHTML = rows.map((p, index) => {
+            const ageText = formatAgeDetailed(p.dob);
+            return `
+              <article class="patient-item" style="--d:${Math.min(index * 32, 180)}ms" data-id="${escapeHtml(p.id)}">
+                <div>
+                  <h4>${escapeHtml(p.name)} <span class="pill">${escapeHtml(ageText)}</span></h4>
+                  <div class="patient-meta">${escapeHtml(p.parentName || "-")} | ${escapeHtml(p.phone || "-")}</div>
+                </div>
+                <i class="ri-arrow-left-s-line" style="font-size:1.5rem;color:#9eb1c7;"></i>
+              </article>
+            `;
+          }).join("");
+
+          patientsList.querySelectorAll(".patient-item").forEach((row) => {
+            row.addEventListener("click", () => openPatientDetails(row.dataset.id));
+          });
+        }, 90);
+      }
+
+      function updatePatientsFilterSummary(shownCount) {
+        const parts = [];
+        if (patientsViewMode === "today") parts.push("الوضع: مرضى زيارة اليوم");
+        if (patientsViewMode === "all" && (patientsDateFrom.value || patientsDateTo.value)) {
+          parts.push(`التاريخ: ${patientsDateFrom.value || "..."} إلى ${patientsDateTo.value || "..."}`);
+        }
+        if (patientsSearchInput.value.trim()) parts.push("يوجد نص بحث");
+        parts.push(`النتيجة: ${shownCount} مريض`);
+        patientsFilterSummary.textContent = parts.join(" | ");
+      }
+
+      function hasVisitOnDate(patientId, date) {
+        return db.visits.some((visit) => visit.patientId === patientId && (visit.date || "") === date);
+      }
+
+      function hasVisitInDateRange(patientId, fromDate, toDate) {
+        return db.visits.some((visit) => {
+          if (visit.patientId !== patientId) return false;
+          const d = visit.date || "";
+          if (!d) return false;
+          if (fromDate && d < fromDate) return false;
+          if (toDate && d > toDate) return false;
+          return true;
+        });
+      }
+
+      function openPatientDetails(patientId) {
+        const patient = db.patients.find((p) => p.id === patientId);
+        if (!patient) {
+          showToast("تعذر العثور على المريض");
+          return;
+        }
+        selectedPatientId = patient.id;
+
+        patientDetailsCard.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:start;gap:8px;">
+            <div>
+              <h2 class="section-title" style="margin:0 0 4px;">${escapeHtml(patient.name)}</h2>
+              <div class="muted">العمر: ${escapeHtml(formatAgeDetailed(patient.dob))}</div>
+            </div>
+            <button class="btn-secondary" id="editPatientBtn" type="button"><i class="ri-edit-line"></i> تعديل</button>
+          </div>
+          <div style="margin-top:10px;background:#f6fafe;border:1px solid var(--border);border-radius:10px;padding:10px;">
+            <div style="margin-bottom:4px;"><strong>تاريخ الميلاد:</strong> ${escapeHtml(patient.dob || "-")}</div>
+            <div style="margin-bottom:4px;"><strong>الجنس:</strong> ${patient.gender === "female" ? "أنثى" : "ذكر"}</div>
+            <div style="margin-bottom:4px;"><strong>ولي الأمر:</strong> ${escapeHtml(patient.parentName || "-")}</div>
+            <div><strong>رقم الهاتف:</strong> <a href="tel:${escapeHtml(patient.phone || "")}" style="color:#0f8195;text-decoration:none;">${escapeHtml(patient.phone || "-")}</a></div>
+          </div>
+          <div class="growth-grid">
+            <div class="growth-card"><strong>منحنى الوزن (كغ)</strong><canvas id="growthWeightCanvas" width="320" height="120"></canvas></div>
+            <div class="growth-card"><strong>منحنى الطول (سم)</strong><canvas id="growthHeightCanvas" width="320" height="120"></canvas></div>
+            <div class="growth-card"><strong>منحنى محيط الرأس (سم)</strong><canvas id="growthHeadCanvas" width="320" height="120"></canvas></div>
+          </div>
+        `;
+
+        document.getElementById("editPatientBtn").addEventListener("click", () => openPatientForm(patient));
+        renderGrowthCharts(patient.id);
+        renderVisitsForPatient(patient.id);
+        navigate("page-patient-details");
+      }
+
+      function setDateDefaults() {
+        patientDob.value = getTodayISO();
+        visitDate.value = getTodayISO();
+        visitFollowUpDate.value = "";
+      }
+
+      function openVisitForm() {
+        if (!selectedPatientId) {
+          showToast("اختر مريضا أولا");
+          return;
+        }
+        visitForm.reset();
+        visitPatientIdField.value = selectedPatientId;
+        visitDate.value = getTodayISO();
+        visitFollowUpDate.value = "";
+        diagnosisTemplateSelect.value = "";
+        medsTemplateSelect.value = "";
+        navigate("page-visit-form");
+      }
+
+      function applyTemplateToTextarea(selectEl, targetEl) {
+        const value = selectEl.value.trim();
+        if (!value) return;
+        if (!targetEl.value.trim()) targetEl.value = value;
+        else targetEl.value = `${targetEl.value.trim()}\n- ${value}`;
+        selectEl.value = "";
+      }
+
+      function onVisitSubmit(event) {
+        event.preventDefault();
+        const patientId = visitPatientIdField.value || selectedPatientId;
+        const payload = {
+          id: createId("v"),
+          patientId,
+          date: visitDate.value,
+          symptoms: visitSymptoms.value.trim(),
+          diagnosis: visitDiagnosis.value.trim(),
+          meds: visitMeds.value.trim(),
+          vaccine: visitVaccine.value.trim(),
+          amount: normalizeAmount(visitAmount.value),
+          growth: {
+            weight: normalizeNullableNumber(visitWeight.value),
+            height: normalizeNullableNumber(visitHeight.value),
+            headCirc: normalizeNullableNumber(visitHeadCirc.value)
+          },
+          followUpDate: visitFollowUpDate.value || ""
+        };
+
+        if (!patientId || !payload.date || !payload.symptoms || !payload.diagnosis || !payload.meds || !payload.vaccine) {
+          showToast("جميع حقول الزيارة الأساسية مطلوبة");
+          return;
+        }
+        if (payload.amount < 0) {
+          showToast("المبلغ المدفوع غير صالح");
+          return;
+        }
+
+        db.visits.unshift(payload);
+        addAudit("إضافة زيارة", `تمت إضافة زيارة للمريض ${getPatientName(patientId)}`);
+        saveDB();
+        updateDashboard();
+        showToast("تم حفظ الزيارة بنجاح");
+        openPatientDetails(patientId);
+      }
+
+      function renderVisitsForPatient(patientId) {
+        visitsList.innerHTML = buildSkeletonList(3);
+        const rows = db.visits
+          .filter((v) => v.patientId === patientId)
+          .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+        setTimeout(() => {
+          if (!rows.length) {
+            visitsList.innerHTML = '<div class="empty">لا يوجد سجل زيارات لهذا المريض</div>';
+            return;
+          }
+
+          visitsList.innerHTML = rows.map((v, index) => `
+            <article class="visit-card" style="--d:${Math.min(index * 34, 180)}ms">
+              <div class="visit-top">
+                <span><i class="ri-calendar-2-line"></i> ${escapeHtml(v.date || "-")}</span>
+                <span class="amount">${formatCurrency(v.amount)}</span>
+              </div>
+              <div style="margin-bottom:4px;"><strong>الشكاية:</strong> ${escapeHtml(v.symptoms || "-")}</div>
+              <div style="margin-bottom:4px;"><strong>التشخيص:</strong> ${escapeHtml(v.diagnosis || "-")}</div>
+              <div style="margin-bottom:4px;"><strong>الأدوية:</strong> ${escapeHtml(v.meds || "-")}</div>
+              <div style="margin-bottom:4px;"><strong>اللقاحات:</strong> ${escapeHtml(v.vaccine || "-")}</div>
+              ${renderVisitGrowthText(v)}
+              ${v.followUpDate ? `<div style="margin-top:4px;"><strong>متابعة:</strong> ${escapeHtml(v.followUpDate)}</div>` : ""}
+              <div class="visit-actions">
+                <button class="btn-secondary js-print-visit" data-id="${escapeHtml(v.id)}" type="button"><i class="ri-printer-line"></i> تقرير PDF</button>
+                <button class="btn-secondary js-share-visit" data-id="${escapeHtml(v.id)}" type="button"><i class="ri-share-forward-line"></i> مشاركة</button>
+              </div>
+            </article>
+          `).join("");
+
+          visitsList.querySelectorAll(".js-print-visit").forEach((btn) => {
+            btn.addEventListener("click", () => printVisitReport(btn.dataset.id));
+          });
+          visitsList.querySelectorAll(".js-share-visit").forEach((btn) => {
+            btn.addEventListener("click", () => shareVisitReport(btn.dataset.id));
+          });
+        }, 90);
+      }
+
+      function buildSkeletonList(count) {
+        return `
+          <div class="skeleton-list">
+            ${Array.from({ length: count }).map(() => `
+              <div class="skeleton-item">
+                <div class="skeleton-line" style="width:78%"></div>
+                <div class="skeleton-line" style="width:52%"></div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      function renderVisitGrowthText(visit) {
+        const parts = [];
+        if (visit.growth && isPositiveNumber(visit.growth.weight)) parts.push(`وزن: ${visit.growth.weight} كغ`);
+        if (visit.growth && isPositiveNumber(visit.growth.height)) parts.push(`طول: ${visit.growth.height} سم`);
+        if (visit.growth && isPositiveNumber(visit.growth.headCirc)) parts.push(`محيط الرأس: ${visit.growth.headCirc} سم`);
+        if (!parts.length) return "";
+        return `<div style="margin-top:4px;"><strong>النمو:</strong> ${escapeHtml(parts.join(" | "))}</div>`;
+      }
+
+      function renderGrowthCharts(patientId) {
+        const patientVisits = db.visits
+          .filter((v) => v.patientId === patientId)
+          .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+
+        const weightPoints = patientVisits
+          .filter((v) => v.growth && isPositiveNumber(v.growth.weight))
+          .map((v) => ({ date: v.date, value: Number(v.growth.weight) }));
+        const heightPoints = patientVisits
+          .filter((v) => v.growth && isPositiveNumber(v.growth.height))
+          .map((v) => ({ date: v.date, value: Number(v.growth.height) }));
+        const headPoints = patientVisits
+          .filter((v) => v.growth && isPositiveNumber(v.growth.headCirc))
+          .map((v) => ({ date: v.date, value: Number(v.growth.headCirc) }));
+
+        drawLineChart(document.getElementById("growthWeightCanvas"), weightPoints, "#0ea5b8");
+        drawLineChart(document.getElementById("growthHeightCanvas"), heightPoints, "#2563eb");
+        drawLineChart(document.getElementById("growthHeadCanvas"), headPoints, "#8b5cf6");
+      }
+
+      function drawLineChart(canvas, points, lineColor) {
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const width = canvas.width;
+        const height = canvas.height;
+        const padding = 18;
+        ctx.clearRect(0, 0, width, height);
+
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.45)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padding, height - padding);
+        ctx.lineTo(width - padding, height - padding);
+        ctx.moveTo(padding, padding);
+        ctx.lineTo(padding, height - padding);
+        ctx.stroke();
+
+        if (!points.length) {
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "12px Tajawal";
+          ctx.fillText("لا توجد قراءات كافية", padding + 8, height / 2);
+          return;
+        }
+
+        const min = Math.min(...points.map((p) => p.value));
+        const max = Math.max(...points.map((p) => p.value));
+        const spread = max - min || 1;
+
+        ctx.strokeStyle = lineColor;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        points.forEach((point, index) => {
+          const x = padding + ((width - padding * 2) * index) / Math.max(points.length - 1, 1);
+          const y = height - padding - ((point.value - min) / spread) * (height - padding * 2);
+          if (index === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        ctx.fillStyle = lineColor;
+        points.forEach((point, index) => {
+          const x = padding + ((width - padding * 2) * index) / Math.max(points.length - 1, 1);
+          const y = height - padding - ((point.value - min) / spread) * (height - padding * 2);
+          ctx.beginPath();
+          ctx.arc(x, y, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      function updateDashboard() {
+        const today = getTodayISO();
+        const monthPrefix = today.slice(0, 7);
+
+        const todayRevenue = db.visits.reduce((sum, visit) => {
+          if ((visit.date || "") === today) return sum + normalizeAmount(visit.amount);
+          return sum;
+        }, 0);
+
+        const monthRevenue = db.visits.reduce((sum, visit) => {
+          if ((visit.date || "").startsWith(monthPrefix)) return sum + normalizeAmount(visit.amount);
+          return sum;
+        }, 0);
+
+        statTodayRevenue.textContent = formatNumber(todayRevenue);
+        statMonthRevenue.textContent = formatNumber(monthRevenue);
+        statPatients.textContent = formatNumber(db.patients.length);
+        statVisits.textContent = formatNumber(db.visits.length);
+        renderHomeReminders();
+        renderTomorrowWhatsAppReminders();
+      }
+
+      function renderHomeReminders() {
+        const reminders = [];
+        const today = getTodayISO();
+        const maxDate = addDays(today, 7);
+
+        db.visits.forEach((visit) => {
+          if (visit.followUpDate && visit.followUpDate >= today && visit.followUpDate <= maxDate) {
+            reminders.push({
+              type: "متابعة",
+              date: visit.followUpDate,
+              text: `${getPatientName(visit.patientId)} لديه متابعة بتاريخ ${visit.followUpDate}`
+            });
+          }
+        });
+
+        db.patients.forEach((patient) => {
+          const ageM = getAgeInMonths(patient.dob);
+          VACCINE_SCHEDULE.forEach((rule) => {
+            if (ageM >= rule.ageMonths) {
+              const took = db.visits.some((v) => v.patientId === patient.id && String(v.vaccine || "").includes(rule.label));
+              if (!took) {
+                reminders.push({
+                  type: "لقاح",
+                  date: "-",
+                  text: `${patient.name}: مستحق ${rule.label}`
+                });
+              }
+            }
+          });
+        });
+
+        const unique = [];
+        const seen = new Set();
+        reminders.forEach((item) => {
+          const key = `${item.type}|${item.text}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            unique.push(item);
+          }
+        });
+
+        if (!unique.length) {
+          homeRemindersList.innerHTML = '<div class="muted">لا توجد تنبيهات حالية.</div>';
+          return;
+        }
+
+        homeRemindersList.innerHTML = `<div class="reminder-list">${unique.slice(0, 8).map((r) => `
+          <div class="reminder-item">
+            <strong>${escapeHtml(r.type)}:</strong> ${escapeHtml(r.text)}
+          </div>
+        `).join("")}</div>`;
+      }
+
+      function renderTomorrowWhatsAppReminders() {
+        const reminders = getTomorrowFollowUpReminders();
+        if (!reminders.length) {
+          tomorrowWaList.innerHTML = '<div class="muted">لا توجد مواعيد متابعة للغد.</div>';
+          return;
+        }
+
+        tomorrowWaList.innerHTML = `
+          <div class="reminder-list wa-list">
+            ${reminders.map((item) => `
+              <div class="reminder-item">
+                <div class="left">
+                  <strong>${escapeHtml(item.patient.name)}</strong><br>
+                  <span class="muted">الهاتف: ${escapeHtml(item.patient.phone || "-")} | الموعد: ${escapeHtml(item.date)}</span>
+                </div>
+                <button class="btn-wa js-wa-single" data-patient-id="${escapeHtml(item.patient.id)}" data-date="${escapeHtml(item.date)}" type="button">
+                  <i class="ri-whatsapp-line"></i> إرسال
+                </button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        tomorrowWaList.querySelectorAll(".js-wa-single").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const patient = db.patients.find((p) => p.id === btn.dataset.patientId);
+            if (!patient) return;
+            openWhatsAppReminder(patient, btn.dataset.date || "");
+          });
+        });
+      }
+
+      function getTomorrowFollowUpReminders() {
+        const tomorrow = addDays(getTodayISO(), 1);
+        const seen = new Set();
+        const list = [];
+
+        db.visits
+          .filter((visit) => visit.followUpDate === tomorrow)
+          .sort((a, b) => (a.date || "").localeCompare(b.date || ""))
+          .forEach((visit) => {
+            const patient = db.patients.find((p) => p.id === visit.patientId);
+            if (!patient) return;
+            const key = `${patient.id}|${tomorrow}`;
+            if (seen.has(key)) return;
+            seen.add(key);
+            list.push({ patient, date: tomorrow, visit });
+          });
+
+        return list;
+      }
+
+      function sendAllTomorrowWhatsAppReminders() {
+        const reminders = getTomorrowFollowUpReminders();
+        if (!reminders.length) {
+          showToast("لا توجد مواعيد غد لإرسالها");
+          return;
+        }
+        reminders.forEach((item, index) => {
+          setTimeout(() => openWhatsAppReminder(item.patient, item.date, true), index * 200);
+        });
+        showToast(`تم تجهيز ${reminders.length} تذكير واتساب بشكل يدوي`);
+      }
+
+      function openWhatsAppReminder(patient, date, silent) {
+        const phone = normalizePhoneForWhatsApp(patient.phone || "");
+        if (!phone) {
+          if (!silent) showToast("رقم الهاتف غير صالح لواتساب");
+          return;
+        }
+        const message = buildWhatsAppMessage(patient, date);
+        const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+        window.open(url, "_blank");
+        addAudit("تذكير واتساب", `تم فتح واتساب لتذكير ${patient.name} بموعد ${date}`);
+      }
+
+      function buildWhatsAppMessage(patient, date) {
+        const template = waTemplateInput.value.trim() || "مرحباً، تذكير بموعد متابعة الطفل {name} بتاريخ {date} في العيادة.";
+        return template
+          .replaceAll("{name}", patient.name || "الطفل")
+          .replaceAll("{date}", date || "-");
+      }
+
+      function showSmartSuggestions(field, inputEl, boxEl) {
+        const query = inputEl.value.trim().toLowerCase();
+        if (!query) {
+          hideSuggestions(boxEl);
+          return;
+        }
+
+        const pool = [];
+        db.visits.forEach((visit) => {
+          const txt = String(visit[field] || "").trim();
+          if (!txt) return;
+          pool.push(txt);
+          txt.split(/[,،;\n]+/).forEach((part) => {
+            const token = part.trim();
+            if (token) pool.push(token);
+          });
+        });
+
+        const unique = [...new Set(pool.map((x) => x.trim()))];
+        const matches = unique.filter((x) => x.toLowerCase().includes(query)).slice(0, 8);
+        if (!matches.length) {
+          hideSuggestions(boxEl);
+          return;
+        }
+
+        boxEl.innerHTML = matches.map((item) => `
+          <div class="suggestion-item" data-value="${escapeHtml(item)}">
+            <i class="ri-history-line"></i>
+            <span>${escapeHtml(item)}</span>
+          </div>
+        `).join("");
+
+        boxEl.querySelectorAll(".suggestion-item").forEach((entry) => {
+          entry.addEventListener("mousedown", (event) => {
+            event.preventDefault();
+            appendSuggestionToInput(inputEl, entry.dataset.value || "");
+            hideSuggestions(boxEl);
+          });
+        });
+
+        boxEl.style.display = "block";
+      }
+
+      function appendSuggestionToInput(inputEl, suggestion) {
+        const current = inputEl.value.trimEnd();
+        if (!current) {
+          inputEl.value = suggestion;
+          return;
+        }
+        const hasSeparator = /[,،;\n]\s*$/.test(current);
+        inputEl.value = hasSeparator ? `${current} ${suggestion}` : `${current}، ${suggestion}`;
+      }
+
+      function hideSuggestions(boxEl) {
+        boxEl.style.display = "none";
+        boxEl.innerHTML = "";
+      }
+
+      function hideSuggestionsLater(boxEl) {
+        setTimeout(() => hideSuggestions(boxEl), 160);
+      }
+
+      function exportData() {
+        const payload = {
+          patients: db.patients,
+          visits: db.visits,
+          meta: { ...meta, pinHash: "" }
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `pediatric_clinic_backup_${getTodayISO()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        addAudit("تصدير نسخة", "تم تصدير نسخة احتياطية");
+        showToast("تم تصدير النسخة الاحتياطية");
+      }
+
+      async function importData(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const content = await file.text().catch(() => "");
+        event.target.value = "";
+        if (!content) {
+          showToast("تعذر قراءة الملف");
+          return;
+        }
+
+        let parsed = null;
+        try {
+          parsed = JSON.parse(content);
+        } catch (_) {
+          showToast("ملف JSON غير صالح");
+          return;
+        }
+        if (!isValidDB(parsed)) {
+          showToast("الملف لا يحتوي على البنية المطلوبة");
+          return;
+        }
+
+        const res = await askConfirm({
+          title: "تأكيد الاسترجاع",
+          text: "سيتم استبدال البيانات الحالية بالكامل. اكتب كلمة (استرجاع) للمتابعة.",
+          danger: false,
+          requireText: true,
+          keyword: "استرجاع",
+          label: "كلمة التأكيد"
+        });
+        if (!res.accepted) return;
+
+        db = {
+          patients: Array.isArray(parsed.patients) ? parsed.patients : [],
+          visits: Array.isArray(parsed.visits) ? parsed.visits : []
+        };
+        if (parsed.meta && typeof parsed.meta === "object") {
+          meta.auditLogs = Array.isArray(parsed.meta.auditLogs) ? parsed.meta.auditLogs.slice(0, 150) : meta.auditLogs;
+          meta.theme = parsed.meta.theme === "dark" ? "dark" : meta.theme;
+          meta.actorName = parsed.meta.actorName || meta.actorName;
+          actorNameInput.value = meta.actorName;
+          applyTheme();
+          saveMeta();
+        }
+        addAudit("استرجاع نسخة", "تم استرجاع البيانات من ملف JSON");
+        saveDB();
+        updateDashboard();
+        renderPatients();
+        renderAuditLogs();
+        showToast("تم استرجاع البيانات بنجاح");
+      }
+
+      async function onClearAllData() {
+        const res = await askConfirm({
+          title: "حذف جميع البيانات",
+          text: "سيتم حذف كل المرضى والزيارات نهائيا. اكتب كلمة (حذف) للتأكيد.",
+          danger: true,
+          requireText: true,
+          keyword: "حذف",
+          label: "كلمة التأكيد"
+        });
+        if (!res.accepted) return;
+
+        db = { patients: [], visits: [] };
+        meta.auditLogs = [];
+        saveDB();
+        saveMeta();
+        selectedPatientId = null;
+        updateDashboard();
+        renderPatients();
+        renderAuditLogs();
+        navigate("page-home");
+        showToast("تم حذف جميع البيانات");
+      }
+
+      async function askConfirm(options) {
+        confirmTitle.textContent = options.title || "تأكيد العملية";
+        confirmText.textContent = options.text || "هل تريد المتابعة؟";
+        confirmOkBtn.className = options.danger ? "btn-danger" : "btn-primary";
+        confirmInputWrap.style.display = options.requireText ? "block" : "none";
+        confirmInputLabel.textContent = options.label || "أدخل النص";
+        confirmInputField.value = "";
+        confirmInputField.dataset.keyword = options.keyword || "";
+        confirmModal.classList.add("show");
+        const result = await new Promise((resolve) => {
+          confirmResolver = resolve;
+        });
+        return result;
+      }
+
+      function onConfirmSubmit() {
+        if (confirmInputWrap.style.display === "block") {
+          const keyword = (confirmInputField.dataset.keyword || "").trim();
+          const value = confirmInputField.value.trim();
+          if (keyword && value !== keyword) {
+            showToast(`يجب إدخال كلمة (${keyword}) بشكل صحيح`);
+            return;
+          }
+          resolveConfirm({ accepted: true, value });
+          return;
+        }
+        resolveConfirm({ accepted: true, value: "" });
+      }
+
+      function resolveConfirm(payload) {
+        confirmModal.classList.remove("show");
+        if (typeof confirmResolver === "function") {
+          confirmResolver(payload);
+          confirmResolver = null;
+        }
+      }
+
+      async function onSetPin() {
+        const first = await askConfirm({
+          title: "تعيين PIN",
+          text: "أدخل رمز PIN جديد مكون من 4 أرقام على الأقل.",
+          danger: false,
+          requireText: true,
+          label: "PIN الجديد"
+        });
+        if (!first.accepted) return;
+        if (!/^\d{4,}$/.test(first.value)) {
+          showToast("PIN يجب أن يكون 4 أرقام أو أكثر");
+          return;
+        }
+        const second = await askConfirm({
+          title: "تأكيد PIN",
+          text: "أعد إدخال PIN للتأكيد.",
+          danger: false,
+          requireText: true,
+          label: "تأكيد PIN"
+        });
+        if (!second.accepted) return;
+        if (first.value !== second.value) {
+          showToast("قيمة PIN غير متطابقة");
+          return;
+        }
+        meta.pinHash = await hashText(first.value);
+        saveMeta();
+        addAudit("تفعيل PIN", "تم تعيين أو تحديث رمز PIN");
+        renderAuditLogs();
+        showToast("تم حفظ PIN بنجاح");
+      }
+
+      async function onRemovePin() {
+        if (!meta.pinHash) {
+          showToast("لا يوجد PIN مفعل");
+          return;
+        }
+        const res = await askConfirm({
+          title: "إزالة PIN",
+          text: "أدخل PIN الحالي لإزالته.",
+          danger: true,
+          requireText: true,
+          label: "PIN الحالي"
+        });
+        if (!res.accepted) return;
+        const currentHash = await hashText(res.value);
+        if (currentHash !== meta.pinHash) {
+          showToast("PIN الحالي غير صحيح");
+          return;
+        }
+        meta.pinHash = "";
+        saveMeta();
+        addAudit("إزالة PIN", "تم تعطيل حماية PIN");
+        renderAuditLogs();
+        showToast("تمت إزالة PIN");
+      }
+
+      async function lockApplication() {
+        if (!meta.pinHash) {
+          showToast("لا يوجد PIN مفعل");
+          return;
+        }
+        lockScreen.classList.add("show");
+        lockScreen.style.display = "flex";
+        unlockPinInput.value = "";
+        unlockPinInput.focus();
+      }
+
+      async function unlockApplication() {
+        const value = unlockPinInput.value.trim();
+        if (!value) return;
+        const hash = await hashText(value);
+        if (hash !== meta.pinHash) {
+          showToast("PIN غير صحيح");
+          return;
+        }
+        lockScreen.classList.remove("show");
+        lockScreen.style.display = "none";
+        unlockPinInput.value = "";
+      }
+
+      function saveActorName() {
+        const name = actorNameInput.value.trim();
+        if (!name) {
+          showToast("يرجى إدخال اسم المسؤول");
+          return;
+        }
+        meta.actorName = name;
+        saveMeta();
+        addAudit("تحديث المسؤول", `تم تحديث اسم المسؤول إلى ${name}`);
+        renderAuditLogs();
+        showToast("تم حفظ اسم المسؤول");
+      }
+
+      function addAudit(action, details) {
+        meta.auditLogs.unshift({
+          id: createId("log"),
+          at: new Date().toISOString(),
+          actor: meta.actorName || EMPTY_META.actorName,
+          action,
+          details
+        });
+        meta.auditLogs = meta.auditLogs.slice(0, 150);
+        saveMeta();
+      }
+
+      function renderAuditLogs() {
+        if (!meta.auditLogs.length) {
+          auditLogList.innerHTML = '<div class="muted">لا توجد عمليات بعد.</div>';
+          return;
+        }
+        auditLogList.innerHTML = `
+          <div class="reminder-list">
+            ${meta.auditLogs.slice(0, 8).map((log) => `
+              <div class="reminder-item">
+                <strong>${escapeHtml(log.action)}</strong><br>
+                <span class="muted">${escapeHtml(log.details || "-")}</span><br>
+                <span class="muted">${formatDateTime(log.at)} | ${escapeHtml(log.actor || "-")}</span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      function toggleTheme() {
+        meta.theme = meta.theme === "dark" ? "light" : "dark";
+        applyTheme();
+        saveMeta();
+        addAudit("تغيير المظهر", `تم التحويل إلى ${meta.theme === "dark" ? "الوضع الليلي" : "الوضع الفاتح"}`);
+        showToast(meta.theme === "dark" ? "تم تفعيل الوضع الليلي" : "تم تفعيل الوضع الفاتح");
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", meta.theme === "dark" ? "dark" : "light");
+      }
+
+      async function installPWAApp() {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          installPwaBtn.disabled = true;
+          showToast("تم إرسال طلب تثبيت التطبيق");
+          return;
+        }
+        if (window.matchMedia("(display-mode: standalone)").matches) {
+          showToast("التطبيق مثبت بالفعل");
+        } else {
+          showToast("التثبيت غير متاح حاليا على هذا المتصفح");
+        }
+      }
+
+      function setupPWA() {
+        const manifest = {
+          name: "نظام إدارة عيادة أطفال",
+          short_name: "عيادة أطفال",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#0f1724",
+          theme_color: "#0da6c0",
+          lang: "ar",
+          dir: "rtl",
+          icons: [
+            {
+              src: createSvgIcon("512"),
+              sizes: "512x512",
+              type: "image/svg+xml",
+              purpose: "any"
+            }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        let link = document.querySelector('link[rel="manifest"]');
+        if (!link) {
+          link = document.createElement("link");
+          link.rel = "manifest";
+          document.head.appendChild(link);
+        }
+        link.href = manifestUrl;
+
+        if ("serviceWorker" in navigator) {
+          const swCode = `
+            const CACHE_NAME = "clinic-pwa-cache-v1";
+            self.addEventListener("install", (event) => {
+              event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(["./"])));
+              self.skipWaiting();
+            });
+            self.addEventListener("activate", (event) => {
+              event.waitUntil(self.clients.claim());
+            });
+            self.addEventListener("fetch", (event) => {
+              if (event.request.method !== "GET") return;
+              event.respondWith(
+                fetch(event.request)
+                  .then((response) => {
+                    const copy = response.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+                    return response;
+                  })
+                  .catch(() => caches.match(event.request).then((cached) => cached || caches.match("./")))
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: "text/javascript" });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        }
+      }
+
+      function createSvgIcon(size) {
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 512 512">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0da6c0"/>
+                <stop offset="100%" stop-color="#0a7f93"/>
+              </linearGradient>
+            </defs>
+            <rect width="512" height="512" rx="120" fill="url(#g)"/>
+            <path d="M256 126c28 0 50 22 50 50v30h30c28 0 50 22 50 50s-22 50-50 50h-30v30c0 28-22 50-50 50s-50-22-50-50v-30h-30c-28 0-50-22-50-50s22-50 50-50h30v-30c0-28 22-50 50-50z" fill="#ffffff"/>
+          </svg>
+        `;
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
+      function printVisitReport(visitId) {
+        const visit = db.visits.find((v) => v.id === visitId);
+        if (!visit) return;
+        const patient = db.patients.find((p) => p.id === visit.patientId);
+        const html = `
+          <!DOCTYPE html>
+          <html lang="ar" dir="rtl">
+          <head>
+            <meta charset="UTF-8">
+            <title>تقرير زيارة</title>
+            <style>
+              @page { size: A4; margin: 14mm; }
+              *{box-sizing:border-box}
+              body{font-family:Tajawal,sans-serif;margin:0;background:#f8fbff;color:#0f172a}
+              .sheet{max-width:790px;margin:0 auto;background:#fff;border:1px solid #d8e5f3;border-radius:16px;overflow:hidden}
+              .head{padding:16px 18px;background:linear-gradient(135deg,#0da6c0,#0a7f93);color:#fff}
+              .head h1{margin:0;font-size:24px}
+              .head p{margin:4px 0 0;opacity:.95}
+              .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 18px;border-bottom:1px dashed #dbe7f2}
+              .badge{border:1px solid #d5e4f2;border-radius:10px;padding:9px;background:#f7fbff}
+              .badge .k{font-size:12px;color:#4b647f}
+              .badge .v{font-size:15px;font-weight:800;color:#0f2238;margin-top:3px}
+              .block{padding:12px 18px}
+              .sec{margin-top:10px;border:1px solid #d8e5f2;border-radius:12px;overflow:hidden}
+              .sec h3{margin:0;padding:9px 11px;background:#edf7fd;color:#0f4960;font-size:15px}
+              .sec .c{padding:10px 11px;line-height:1.8;font-size:14px}
+              .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+              .foot{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-top:1px dashed #d8e5f2;color:#4a617b}
+              .sign{font-weight:700}
+              .print-actions{display:flex;gap:8px;padding:10px 18px;background:#f7fbff;border-bottom:1px solid #d8e5f2}
+              .btn{border:0;border-radius:10px;padding:8px 12px;cursor:pointer;font-family:inherit}
+              .btn.p{background:#0da6c0;color:#fff}
+              .btn.s{background:#e2edf8;color:#163048}
+              @media print{
+                body{background:#fff}
+                .sheet{border:0;border-radius:0}
+                .print-actions{display:none}
+              }
+            </style>
+          </head>
+          <body>
+            <div class="sheet">
+              <div class="print-actions">
+                <button class="btn p" onclick="window.print()">طباعة / حفظ PDF</button>
+                <button class="btn s" onclick="window.close()">إغلاق</button>
+              </div>
+              <div class="head">
+                <h1>تقرير زيارة طبية</h1>
+                <p>عيادة الأطفال | المسؤول: ${escapeHtml(meta.actorName || EMPTY_META.actorName)}</p>
+              </div>
+              <div class="meta">
+                <div class="badge"><div class="k">اسم الطفل</div><div class="v">${escapeHtml(patient ? patient.name : "-")}</div></div>
+                <div class="badge"><div class="k">تاريخ الزيارة</div><div class="v">${escapeHtml(visit.date || "-")}</div></div>
+                <div class="badge"><div class="k">ولي الأمر</div><div class="v">${escapeHtml(patient ? patient.parentName : "-")}</div></div>
+                <div class="badge"><div class="k">الهاتف</div><div class="v">${escapeHtml(patient ? patient.phone : "-")}</div></div>
+              </div>
+              <div class="block">
+                <div class="grid">
+                  <div class="sec"><h3>الشكاية / الأعراض</h3><div class="c">${escapeHtml(visit.symptoms || "-")}</div></div>
+                  <div class="sec"><h3>التشخيص</h3><div class="c">${escapeHtml(visit.diagnosis || "-")}</div></div>
+                </div>
+                <div class="grid">
+                  <div class="sec"><h3>الأدوية</h3><div class="c">${escapeHtml(visit.meds || "-")}</div></div>
+                  <div class="sec"><h3>اللقاحات</h3><div class="c">${escapeHtml(visit.vaccine || "-")}</div></div>
+                </div>
+                <div class="grid">
+                  <div class="sec"><h3>البيانات المالية</h3><div class="c"><strong>المبلغ المدفوع:</strong> ${escapeHtml(formatCurrency(visit.amount))}</div></div>
+                  <div class="sec"><h3>بيانات النمو</h3><div class="c">${escapeHtml(renderVisitGrowthPlain(visit))}</div></div>
+                </div>
+                ${visit.followUpDate ? `<div class="sec"><h3>موعد المتابعة القادم</h3><div class="c">${escapeHtml(visit.followUpDate)}</div></div>` : ""}
+              </div>
+              <div class="foot">
+                <div>تم الإنشاء بتاريخ: ${escapeHtml(formatDateTime(new Date().toISOString()))}</div>
+                <div class="sign">توقيع الطبيب: __________________</div>
+              </div>
+            </div>
+          </body>
+          </html>
+        `;
+        const win = window.open("", "_blank", "width=900,height=700");
+        if (!win) {
+          showToast("تعذر فتح نافذة الطباعة");
+          return;
+        }
+        win.document.open();
+        win.document.write(html);
+        win.document.close();
+        win.focus();
+        setTimeout(() => win.print(), 300);
+      }
+
+      async function shareVisitReport(visitId) {
+        const visit = db.visits.find((v) => v.id === visitId);
+        if (!visit) return;
+        const patient = db.patients.find((p) => p.id === visit.patientId);
+        const text = [
+          "تقرير زيارة طبية",
+          `المريض: ${patient ? patient.name : "-"}`,
+          `التاريخ: ${visit.date || "-"}`,
+          `التشخيص: ${visit.diagnosis || "-"}`,
+          `الأدوية: ${visit.meds || "-"}`,
+          `اللقاحات: ${visit.vaccine || "-"}`,
+          `المبلغ: ${formatCurrency(visit.amount)}`
+        ].join("\n");
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: "تقرير زيارة", text });
+          } catch (_) {}
+        } else {
+          await navigator.clipboard.writeText(text).catch(() => {});
+          showToast("تم نسخ التقرير إلى الحافظة");
+        }
+      }
+
+      function renderVisitGrowthPlain(visit) {
+        const parts = [];
+        if (visit.growth && isPositiveNumber(visit.growth.weight)) parts.push(`وزن ${visit.growth.weight} كغ`);
+        if (visit.growth && isPositiveNumber(visit.growth.height)) parts.push(`طول ${visit.growth.height} سم`);
+        if (visit.growth && isPositiveNumber(visit.growth.headCirc)) parts.push(`محيط الرأس ${visit.growth.headCirc} سم`);
+        return parts.length ? parts.join(" | ") : "لا توجد قراءات";
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+      }
+
+      function formatAgeDetailed(dob) {
+        if (!dob) return "غير محدد";
+        const birth = new Date(dob);
+        if (Number.isNaN(birth.getTime())) return "غير محدد";
+        const today = new Date();
+        let years = today.getFullYear() - birth.getFullYear();
+        let months = today.getMonth() - birth.getMonth();
+        const days = today.getDate() - birth.getDate();
+        if (days < 0) months -= 1;
+        if (months < 0) {
+          years -= 1;
+          months += 12;
+        }
+        if (years < 0) return "غير صالح";
+        if (years === 0) return `${months} شهر`;
+        if (months === 0) return `${years} سنة`;
+        return `${years} سنة و ${months} شهر`;
+      }
+
+      function getAgeInMonths(dob) {
+        if (!dob) return 0;
+        const birth = new Date(dob);
+        if (Number.isNaN(birth.getTime())) return 0;
+        const now = new Date();
+        let months = (now.getFullYear() - birth.getFullYear()) * 12;
+        months += now.getMonth() - birth.getMonth();
+        if (now.getDate() < birth.getDate()) months -= 1;
+        return Math.max(months, 0);
+      }
+
+      function normalizeAmount(value) {
+        const n = Number(value);
+        return Number.isFinite(n) ? Number(n.toFixed(2)) : 0;
+      }
+
+      function normalizeNullableNumber(value) {
+        if (value === "" || value === null || value === undefined) return null;
+        const n = Number(value);
+        if (!Number.isFinite(n) || n <= 0) return null;
+        return Number(n.toFixed(2));
+      }
+
+      function normalizePhoneForWhatsApp(phone) {
+        let p = String(phone || "").trim().replace(/[^\d+]/g, "");
+        if (!p) return "";
+        if (p.startsWith("+")) p = p.slice(1);
+        if (p.startsWith("00")) p = p.slice(2);
+        if (p.startsWith("09") && p.length === 10) p = `963${p.slice(1)}`;
+        if (p.startsWith("9") && p.length === 9) p = `963${p}`;
+        if (!/^\d{8,15}$/.test(p)) return "";
+        return p;
+      }
+
+      function isPositiveNumber(value) {
+        const n = Number(value);
+        return Number.isFinite(n) && n > 0;
+      }
+
+      function formatNumber(value) {
+        return Number(value || 0).toLocaleString("ar-EG");
+      }
+
+      function formatCurrency(value) {
+        return `${formatNumber(normalizeAmount(value))} ل.س`;
+      }
+
+      function formatDateTime(iso) {
+        if (!iso) return "-";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return iso;
+        return d.toLocaleString("ar-EG");
+      }
+
+      function addDays(isoDate, days) {
+        const d = new Date(isoDate);
+        d.setDate(d.getDate() + days);
+        return d.toISOString().slice(0, 10);
+      }
+
+      function getTodayISO() {
+        const now = new Date();
+        const tz = now.getTimezoneOffset() * 60000;
+        return new Date(now.getTime() - tz).toISOString().slice(0, 10);
+      }
+
+      function getPatientName(patientId) {
+        const p = db.patients.find((item) => item.id === patientId);
+        return p ? p.name : "مريض غير معروف";
+      }
+
+      async function hashText(value) {
+        const normalized = String(value || "");
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+          const data = new TextEncoder().encode(normalized);
+          const digest = await window.crypto.subtle.digest("SHA-256", data);
+          return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+        return btoa(unescape(encodeURIComponent(normalized)));
+      }
+
+      function cloneObj(value) {
+        return JSON.parse(JSON.stringify(value));
+      }
+
+      function createId(prefix) {
+        return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      }
+
+      function escapeHtml(text) {
+        return String(text)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      }
+    })();
+  </script>
+</body>
+</html>
